@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>토리사우나 - 프리미엄 사우나 부스 제조 전문</title>
+    <meta name="description" content="토리사우나는 고품질 가정용 사우나 부스를 제조·판매합니다. 홈사우나, 이동식 사우나, 맞춤형 사우나 제작 전문">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product-modal.css">
+    <link rel="stylesheet" href="css/faq.css">
+    <link rel="stylesheet" href="css/customer-board.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://page.gensparksite.com/v1/base64_upload/6aa2dc1d55d38604721b6d2743230134" alt="토리사우나" class="logo-image">
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link active">홈</a></li>
+                        <li><a href="#company" class="nav-link">회사소개</a></li>
+                        <li><a href="#notices" class="nav-link">공지사항</a></li>
+                        <li><a href="#products" class="nav-link">제품소개</a></li>
+                        <li><a href="#blog" class="nav-link">블로그</a></li>
+                        <li><a href="#cases" class="nav-link">시공사례</a></li>
+                        <li><a href="#resources" class="nav-link">자료실</a></li>
+                        <li><a href="#faq" class="nav-link">FAQ</a></li>
+                        <li><a href="#contact" class="nav-link">문의</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-btn" aria-label="메뉴">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">프리미엄 사우나 부스 제조 전문</h1>
+                <p class="hero-subtitle">집에서 즐기는 나만의 힐링 공간, 토리사우나가 만들어드립니다</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('products')">
+                        제품 보기 <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-outline" onclick="scrollToSection('contact')">
+                        견적 문의 <i class="fas fa-phone"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Section -->
+    <section id="company" class="company-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-building"></i> 회사소개</h2>
+                <p class="section-subtitle">토리사우나를 소개합니다</p>
+            </div>
+
+            <!-- 대표자 인사말 -->
+            <div class="ceo-message-section">
+                <h3 class="subsection-title">대표자 인사말</h3>
+                <div class="ceo-message-container" id="ceo-message-container">
+                    <div class="loading">대표자 인사말을 불러오는 중...</div>
+                </div>
+            </div>
+
+            <!-- 오시는 길 -->
+            <div class="location-section">
+                <h3 class="subsection-title">오시는 길</h3>
+                
+                <!-- 사무실 -->
+                <div class="location-card">
+                    <div class="location-header">
+                        <i class="fas fa-building"></i>
+                        <h4>본사 사무실</h4>
+                    </div>
+                    <div class="location-content">
+                        <div class="location-address" id="office-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>인천광역시 부평구 장제로 45 현대더로프트 103동 905호</span>
+                        </div>
+                        <div class="location-images" id="office-images">
+                            <!-- 사무실 이미지가 여기에 표시됩니다 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 공장 -->
+                <div class="location-card">
+                    <div class="location-header">
+                        <i class="fas fa-industry"></i>
+                        <h4>공장</h4>
+                    </div>
+                    <div class="location-content">
+                        <div class="location-address" id="factory-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>인천광역시 서구 원석로 90번길 7</span>
+                        </div>
+                        <div class="location-images" id="factory-images">
+                            <!-- 공장 이미지가 여기에 표시됩니다 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notices Section -->
+    <section id="notices" class="notices-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-bullhorn"></i> 공지사항</h2>
+                <p class="section-subtitle">토리사우나의 새로운 소식과 공지사항을 확인하세요</p>
+            </div>
+            
+            <div class="board-container">
+                <table class="customer-board-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">번호</th>
+                            <th>제목</th>
+                            <th style="width: 100px;">조회수</th>
+                            <th style="width: 120px;">작성일</th>
+                        </tr>
+                    </thead>
+                    <tbody id="notices-list">
+                        <tr>
+                            <td colspan="4" class="loading">공지사항을 불러오는 중...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">제품 라인업</h2>
+                <p class="section-subtitle">다양한 크기와 스타일의 사우나 부스를 제공합니다</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image-slider" data-slider="product-1">
+                        <div class="product-image active">
+                            <img src="https://page.gensparksite.com/v1/base64_upload/29539337277f3ab43880e383eb2e6560" alt="1인용 사우나 부스">
+                            <div class="product-badge">인기</div>
+                        </div>
+                        <div class="product-image">
+                            <img src="https://page.gensparksite.com/v1/base64_upload/0d3ef8c4fd941078674b9d114fd8219c" alt="1인용 사우나 부스 - 설치">
+                            <div class="product-badge">인기</div>
+                        </div>
+                        <div class="product-image">
+                            <img src="https://page.gensparksite.com/v1/base64_upload/ee27dc5eeb19de613c17da8b1c0e8fd5" alt="1인용 사우나 부스 - 사용">
+                            <div class="product-badge">인기</div>
+                        </div>
+                        <button class="slider-btn prev" onclick="changeSlide('product-1', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn next" onclick="changeSlide('product-1', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('product-1', 0)"></span>
+                            <span class="dot" onclick="goToSlide('product-1', 1)"></span>
+                            <span class="dot" onclick="goToSlide('product-1', 2)"></span>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">1인용 홈사우나</h3>
+                        <p class="product-desc">컴팩트한 사이즈로 원룸이나 작은 공간에도 설치 가능한 1인용 사우나입니다.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> 크기: 79cm x 92.5cm x 185cm</li>
+                            <li><i class="fas fa-check"></i> 220V 전원 사용</li>
+                            <li><i class="fas fa-check"></i> 특수합금열선 원적외선 히터</li>
+                            <li><i class="fas fa-check"></i> 조립식 설치 (1-2시간)</li>
+                        </ul>
+                        <div class="product-footer">
+                            <span class="product-price">견적 문의</span>
+                            <button class="btn btn-sm btn-primary" onclick="scrollToSection('contact')">문의하기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-slider" data-slider="product-2">
+                        <div class="product-image active">
+                            <img src="https://page.gensparksite.com/v1/base64_upload/f7df72b04738397b1397b80974305416" alt="1~2인용 사우나 부스 - 정면">
+                            <div class="product-badge">추천</div>
+                        </div>
+                        <div class="product-image">
+                            <img src="https://page.gensparksite.com/v1/base64_upload/e666ac5a44d6e85e43be601068c7e9e7" alt="1~2인용 사우나 부스 - 내부">
+                            <div class="product-badge">추천</div>
+                        </div>
+                        <div class="product-image">
+                            <img src="https://page.gensparksite.com/v1/base64_upload/e54db9ddad10badc2dee82fb02d57633" alt="1~2인용 사우나 부스 - 측면">
+                            <div class="product-badge">추천</div>
+                        </div>
+                        <button class="slider-btn prev" onclick="changeSlide('product-2', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn next" onclick="changeSlide('product-2', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('product-2', 0)"></span>
+                            <span class="dot" onclick="goToSlide('product-2', 1)"></span>
+                            <span class="dot" onclick="goToSlide('product-2', 2)"></span>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">1~2인용 홈사우나</h3>
+                        <p class="product-desc">부부나 친구와 함께 즐길 수 있는 1~2인용 프리미엄 사우나입니다.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> 크기: 98cm x 114.3cm x 195cm</li>
+                            <li><i class="fas fa-check"></i> 특수합금열선 원적외선 히터</li>
+                            <li><i class="fas fa-check"></i> 편백 이중루바 사용</li>
+                            <li><i class="fas fa-check"></i> 2중 강화유리</li>
+                            <li><i class="fas fa-check"></i> 특허 "열평형블레이드" 적용</li>
+                        </ul>
+                        <div class="product-footer">
+                            <span class="product-price">견적 문의</span>
+                            <button class="btn btn-sm btn-primary" onclick="scrollToSection('contact')">문의하기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-slider" data-slider="product-3">
+                        <div class="product-image active">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="2~3인용 사우나 부스">
+                        </div>
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="2~3인용 사우나 부스 2">
+                        </div>
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="2~3인용 사우나 부스 3">
+                        </div>
+                        <button class="slider-btn prev" onclick="changeSlide('product-3', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn next" onclick="changeSlide('product-3', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('product-3', 0)"></span>
+                            <span class="dot" onclick="goToSlide('product-3', 1)"></span>
+                            <span class="dot" onclick="goToSlide('product-3', 2)"></span>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">2~3인용 홈사우나</h3>
+                        <p class="product-desc">가족이 함께 이용할 수 있는 넉넉한 크기의 사우나 부스입니다.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> 크기: 134cm x 114.3cm x 195cm</li>
+                            <li><i class="fas fa-check"></i> 특수합금열선 원적외선 히터</li>
+                            <li><i class="fas fa-check"></i> 편백 이중루바 사용</li>
+                            <li><i class="fas fa-check"></i> 2중 강화유리</li>
+                            <li><i class="fas fa-check"></i> 특허 "열평형블레이드" 적용</li>
+                        </ul>
+                        <div class="product-footer">
+                            <span class="product-price">견적 문의</span>
+                            <button class="btn btn-sm btn-primary" onclick="scrollToSection('contact')">문의하기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-slider" data-slider="product-4">
+                        <div class="product-image active">
+                            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600" alt="맞춤형 사우나">
+                        </div>
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600" alt="맞춤형 사우나 2">
+                        </div>
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600" alt="맞춤형 사우나 3">
+                        </div>
+                        <button class="slider-btn prev" onclick="changeSlide('product-4', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn next" onclick="changeSlide('product-4', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('product-4', 0)"></span>
+                            <span class="dot" onclick="goToSlide('product-4', 1)"></span>
+                            <span class="dot" onclick="goToSlide('product-4', 2)"></span>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">맞춤형 사우나</h3>
+                        <p class="product-desc">고객의 공간과 취향에 맞춘 완전 맞춤 제작 사우나입니다.</p>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> 크기: 고객 맞춤</li>
+                            <li><i class="fas fa-check"></i> 원목 종류 선택 가능</li>
+                            <li><i class="fas fa-check"></i> 히터 시스템 선택</li>
+                            <li><i class="fas fa-check"></i> 프리미엄 옵션 추가</li>
+                        </ul>
+                        <div class="product-footer">
+                            <span class="product-price">견적 문의</span>
+                            <button class="btn btn-sm btn-primary" onclick="scrollToSection('contact')">문의하기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">블로그</h2>
+                <p class="section-subtitle">사우나 부스 선택 가이드와 유용한 정보를 확인하세요</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>콘텐츠를 불러오는 중...</p>
+            </div>
+            
+            <!-- Blog Grid -->
+            <div class="blog-grid" id="blogGrid">
+                <!-- Blog posts will be loaded here dynamically -->
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-inbox"></i>
+                <p>표시할 블로그 포스트가 없습니다.</p>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination" id="pagination" style="display: none;">
+                <button class="btn btn-secondary" id="prevBtn" disabled>
+                    <i class="fas fa-chevron-left"></i> 이전
+                </button>
+                <span class="page-info" id="pageInfo">1 / 1</span>
+                <button class="btn btn-secondary" id="nextBtn" disabled>
+                    다음 <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Cases Section -->
+    <section id="cases" class="cases-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">시공사례</h2>
+                <p class="section-subtitle">고객님들의 실제 설치 사례를 확인하세요</p>
+            </div>
+            
+            <div class="cases-grid">
+                <!-- Case 1 -->
+                <div class="case-card">
+                    <div class="case-image-slider" data-slider="case-1">
+                        <div class="case-image active">
+                            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800" alt="시공사례 1-1">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800" alt="시공사례 1-2">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800" alt="시공사례 1-3">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800" alt="시공사례 1-4">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=800" alt="시공사례 1-5">
+                        </div>
+                        <button class="slider-btn prev" onclick="changeSlide('case-1', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn next" onclick="changeSlide('case-1', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('case-1', 0)"></span>
+                            <span class="dot" onclick="goToSlide('case-1', 1)"></span>
+                            <span class="dot" onclick="goToSlide('case-1', 2)"></span>
+                            <span class="dot" onclick="goToSlide('case-1', 3)"></span>
+                            <span class="dot" onclick="goToSlide('case-1', 4)"></span>
+                        </div>
+                    </div>
+                    <div class="case-content">
+                        <div class="case-header">
+                            <span class="case-badge">1~2인용</span>
+                            <h3 class="case-title">서울 강남구 아파트 베란다 설치</h3>
+                        </div>
+                        <p class="case-location"><i class="fas fa-map-marker-alt"></i> 서울 강남구 대치동</p>
+                        <p class="case-desc">30평대 아파트 베란다에 1~2인용 사우나를 설치한 사례입니다. 좁은 공간을 효율적으로 활용하여 매일 편안한 사우나를 즐기고 계십니다.</p>
+                        <div class="case-meta">
+                            <span><i class="fas fa-calendar"></i> 2024.01</span>
+                            <span><i class="fas fa-clock"></i> 시공기간: 10일</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="case-card">
+                    <div class="case-image-slider" data-slider="case-2">
+                        <div class="case-image active">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800" alt="시공사례 2-1">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800" alt="시공사례 2-2">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=800" alt="시공사례 2-3">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800" alt="시공사례 2-4">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800" alt="시공사례 2-5">
+                        </div>
+                        <button class="slider-btn prev" onclick="changeSlide('case-2', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn next" onclick="changeSlide('case-2', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('case-2', 0)"></span>
+                            <span class="dot" onclick="goToSlide('case-2', 1)"></span>
+                            <span class="dot" onclick="goToSlide('case-2', 2)"></span>
+                            <span class="dot" onclick="goToSlide('case-2', 3)"></span>
+                            <span class="dot" onclick="goToSlide('case-2', 4)"></span>
+                        </div>
+                    </div>
+                    <div class="case-content">
+                        <div class="case-header">
+                            <span class="case-badge">2~3인용</span>
+                            <h3 class="case-title">경기 용인 단독주택 정원 설치</h3>
+                        </div>
+                        <p class="case-location"><i class="fas fa-map-marker-alt"></i> 경기도 용인시</p>
+                        <p class="case-desc">단독주택 정원에 2~3인용 사우나를 설치한 사례입니다. 가족 모두가 함께 이용할 수 있는 넉넉한 공간으로 만족도가 매우 높습니다.</p>
+                        <div class="case-meta">
+                            <span><i class="fas fa-calendar"></i> 2023.12</span>
+                            <span><i class="fas fa-clock"></i> 시공기간: 12일</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="case-card">
+                    <div class="case-image-slider" data-slider="case-3">
+                        <div class="case-image active">
+                            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800" alt="시공사례 3-1">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=800" alt="시공사례 3-2">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800" alt="시공사례 3-3">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800" alt="시공사례 3-4">
+                        </div>
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800" alt="시공사례 3-5">
+                        </div>
+                        <button class="slider-btn prev" onclick="changeSlide('case-3', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn next" onclick="changeSlide('case-3', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="slider-dots">
+                            <span class="dot active" onclick="goToSlide('case-3', 0)"></span>
+                            <span class="dot" onclick="goToSlide('case-3', 1)"></span>
+                            <span class="dot" onclick="goToSlide('case-3', 2)"></span>
+                            <span class="dot" onclick="goToSlide('case-3', 3)"></span>
+                            <span class="dot" onclick="goToSlide('case-3', 4)"></span>
+                        </div>
+                    </div>
+                    <div class="case-content">
+                        <div class="case-header">
+                            <span class="case-badge">1인용</span>
+                            <h3 class="case-title">서울 마포구 오피스텔 설치</h3>
+                        </div>
+                        <p class="case-location"><i class="fas fa-map-marker-alt"></i> 서울 마포구 상암동</p>
+                        <p class="case-desc">오피스텔 베란다에 1인용 사우나를 설치한 사례입니다. 컴팩트한 크기로 공간 활용도가 높으며, 혼자만의 힐링 공간으로 활용하고 계십니다.</p>
+                        <div class="case-meta">
+                            <span><i class="fas fa-calendar"></i> 2023.11</span>
+                            <span><i class="fas fa-clock"></i> 시공기간: 7일</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">토리사우나를 선택하는 이유</h2>
+                <p class="section-subtitle">15년 이상의 사우나 제조 경험과 기술력</p>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>품질 보증</h3>
+                    <p>국내 최고급 원목을 사용하며, 모든 제품에 2년 품질 보증을 제공합니다.</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>무상 설치</h3>
+                    <p>전문 설치 기사가 직접 방문하여 완벽하게 설치해드립니다.</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>A/S 지원</h3>
+                    <p>구매 후에도 지속적인 A/S와 관리 서비스를 제공합니다.</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>맞춤 제작</h3>
+                    <p>고객의 공간과 요구사항에 맞춘 완전 맞춤 제작이 가능합니다.</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>친환경 소재</h3>
+                    <p>인체에 무해한 친환경 원목과 자재만을 사용합니다.</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-won-sign"></i>
+                    </div>
+                    <h3>합리적 가격</h3>
+                    <p>직접 제조로 중간 유통 마진을 없애 합리적인 가격을 제공합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">자료실</h2>
+                <p class="section-subtitle">제품 카탈로그, 설치 가이드, 인증서 등 다양한 자료를 다운로드하세요</p>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="resources-filter">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="resourceSearch" placeholder="자료 검색...">
+                </div>
+                <div class="category-filter-resources">
+                    <button class="category-btn-resource active" data-category="all">전체</button>
+                    <button class="category-btn-resource" data-category="제품 카탈로그">제품 카탈로그</button>
+                    <button class="category-btn-resource" data-category="설치 가이드">설치 가이드</button>
+                    <button class="category-btn-resource" data-category="사용 설명서">사용 설명서</button>
+                    <button class="category-btn-resource" data-category="인증서">인증서</button>
+                    <button class="category-btn-resource" data-category="홍보 자료">홍보 자료</button>
+                </div>
+            </div>
+
+            <!-- Resources Table -->
+            <div class="resources-table-container">
+                <table class="resources-table">
+                    <thead>
+                        <tr>
+                            <th width="60">타입</th>
+                            <th>제목</th>
+                            <th width="120">카테고리</th>
+                            <th width="100">파일크기</th>
+                            <th width="100">등록일</th>
+                            <th width="120">다운로드</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resourcesTableBody">
+                        <!-- JavaScript로 동적 로딩 -->
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 3rem;">
+                                <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-color);"></i>
+                                <p style="margin-top: 1rem; color: var(--gray-color);">자료를 불러오는 중...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="resourcesEmptyState" class="empty-state" style="display: none;">
+                <i class="fas fa-folder-open"></i>
+                <p>등록된 자료가 없습니다.</p>
+            </div>
+
+            <!-- Pagination -->
+            <div id="resourcesPagination" class="pagination" style="display: none;">
+                <button id="resourcesPrevBtn" class="btn-pagination" disabled>
+                    <i class="fas fa-chevron-left"></i> 이전
+                </button>
+                <span id="resourcesPageInfo" class="page-info">1 / 1</span>
+                <button id="resourcesNextBtn" class="btn-pagination" disabled>
+                    다음 <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">질문과 답변 (Q&A)</h2>
+                <p class="section-subtitle">궁금하신 점을 질문하시면 관리자가 답변해드립니다</p>
+            </div>
+            
+            <!-- 질문 작성 폼 -->
+            <div class="faq-form-container">
+                <button class="btn btn-primary" onclick="toggleQuestionForm()" id="show-question-form-btn">
+                    <i class="fas fa-question-circle"></i> 질문하기
+                </button>
+                
+                <div class="question-form-wrapper" id="question-form-wrapper" style="display: none;">
+                    <h3>질문 작성</h3>
+                    <form id="question-form">
+                        <div class="form-group">
+                            <input type="text" name="customer_name" class="form-control" placeholder="이름 *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="customer_email" class="form-control" placeholder="이메일 * (예: example@email.com)" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" title="올바른 이메일 형식을 입력해주세요">
+                        </div>
+                        <div class="form-group">
+                            <select name="category" class="form-control" required>
+                                <option value="">카테고리 선택 *</option>
+                                <option value="제품문의">제품문의</option>
+                                <option value="배송/설치">배송/설치</option>
+                                <option value="결제/환불">결제/환불</option>
+                                <option value="A/S">A/S</option>
+                                <option value="기타">기타</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="question" class="form-control" rows="5" placeholder="질문 내용을 입력하세요 *" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-weight: 600;">공개 설정:</span>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+                                    <input type="radio" name="is_public" value="true" checked onchange="togglePasswordField('faq')"> 공개
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+                                    <input type="radio" name="is_public" value="false" onchange="togglePasswordField('faq')"> 비공개
+                                </label>
+                            </label>
+                        </div>
+                        <div class="form-group" id="faq-password-group" style="display: none;">
+                            <input type="password" name="password" class="form-control" placeholder="비밀번호 (비공개 글 확인용) *" minlength="4">
+                            <small style="color: #666; display: block; margin-top: 0.5rem;">
+                                <i class="fas fa-info-circle"></i> 비공개 글은 작성자만 비밀번호로 확인할 수 있습니다.
+                            </small>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                <i class="fas fa-paper-plane"></i> 질문 등록
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleQuestionForm()">
+                                <i class="fas fa-times"></i> 취소
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- 카테고리 필터 -->
+            <div class="faq-categories">
+                <button class="faq-category-btn active" data-category="all" onclick="filterFAQ('all')">
+                    전체
+                </button>
+                <button class="faq-category-btn" data-category="제품문의" onclick="filterFAQ('제품문의')">
+                    제품문의
+                </button>
+                <button class="faq-category-btn" data-category="배송/설치" onclick="filterFAQ('배송/설치')">
+                    배송/설치
+                </button>
+                <button class="faq-category-btn" data-category="결제/환불" onclick="filterFAQ('결제/환불')">
+                    결제/환불
+                </button>
+                <button class="faq-category-btn" data-category="A/S" onclick="filterFAQ('A/S')">
+                    A/S
+                </button>
+                <button class="faq-category-btn" data-category="기타" onclick="filterFAQ('기타')">
+                    기타
+                </button>
+            </div>
+            
+            <!-- Q&A 게시판 -->
+            <div class="board-container">
+                <table class="customer-board-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">번호</th>
+                            <th style="width: 100px;">카테고리</th>
+                            <th>제목</th>
+                            <th style="width: 100px;">작성자</th>
+                            <th style="width: 100px;">상태</th>
+                            <th style="width: 120px;">작성일</th>
+                        </tr>
+                    </thead>
+                    <tbody id="faq-list">
+                        <tr>
+                            <td colspan="6" class="loading">Q&A를 불러오는 중...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">구매 문의</h2>
+                <p class="section-subtitle">사우나 부스 구매 상담 및 견적 문의를 남겨주세요</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>본사 주소</h4>
+                            <p>인천광역시 부평구 장제로 45 현대더로프트 103동 905호</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-industry"></i>
+                        <div>
+                            <h4>공장 주소</h4>
+                            <p>인천광역시 서구 원석로 90번길 7</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>전화 문의</h4>
+                            <p>032-361-0521 (평일 09:00-18:00)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>이메일</h4>
+                            <p>wecns@naver.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-blog"></i>
+                        <div>
+                            <h4>네이버 블로그</h4>
+                            <p><a href="https://blog.naver.com/torisauna" target="_blank">blog.naver.com/torisauna</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>상담시간</h4>
+                            <p>평일 09:00 - 18:00 (주말·공휴일 휴무)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" name="name" class="form-control" placeholder="이름" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" class="form-control" placeholder="연락처 * (예: 010-1234-5678)" required pattern="[0-9]{2,3}-[0-9]{3,4}-[0-9]{4}" title="올바른 전화번호 형식을 입력해주세요 (예: 010-1234-5678)">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" class="form-control" placeholder="이메일" required>
+                        </div>
+                        <div class="form-group">
+                            <select name="product" class="form-control" required>
+                                <option value="">제품 선택</option>
+                                <option value="1인용">1인용 홈사우나</option>
+                                <option value="1~2인용">1~2인용 홈사우나</option>
+                                <option value="2~3인용">2~3인용 홈사우나</option>
+                                <option value="맞춤형">맞춤형 사우나</option>
+                                <option value="기타">기타 문의</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" class="form-control" rows="5" placeholder="문의 내용 (설치 희망 공간 크기, 예산 등)" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-weight: 600;">공개 설정:</span>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+                                    <input type="radio" name="is_public" value="true" checked onchange="togglePasswordField('contact')"> 공개
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+                                    <input type="radio" name="is_public" value="false" onchange="togglePasswordField('contact')"> 비공개
+                                </label>
+                            </label>
+                        </div>
+                        <div class="form-group" id="contact-password-group" style="display: none;">
+                            <input type="password" name="password" class="form-control" placeholder="비밀번호 (비공개 글 확인용) *" minlength="4">
+                            <small style="color: #666; display: block; margin-top: 0.5rem;">
+                                <i class="fas fa-info-circle"></i> 비공개 글은 작성자만 비밀번호로 확인할 수 있습니다.
+                            </small>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            견적 문의하기 <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <p class="form-notice">* 입력하신 정보는 상담 목적으로만 사용되며, 철저히 보호됩니다.</p>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- 문의 게시판 -->
+            <div class="container" style="margin-top: 4rem;">
+                <div class="section-header">
+                    <h2 class="section-title">문의 내역</h2>
+                    <p class="section-subtitle">고객님들의 문의와 답변을 확인하세요</p>
+                </div>
+                
+                <div class="board-container">
+                    <table class="customer-board-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;">번호</th>
+                                <th style="width: 100px;">제품</th>
+                                <th>제목</th>
+                                <th style="width: 100px;">작성자</th>
+                                <th style="width: 100px;">상태</th>
+                                <th style="width: 120px;">작성일</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inquiry-list">
+                            <tr>
+                                <td colspan="6" class="loading">문의를 불러오는 중...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notice Detail Modal -->
+    <div id="notice-modal" class="modal">
+        <div class="modal-overlay" onclick="closeNoticeModal()"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 id="notice-modal-title"></h2>
+                <button class="modal-close" onclick="closeNoticeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content" id="notice-modal-content">
+                <!-- 공지사항 내용이 여기에 표시됩니다 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="https://page.gensparksite.com/v1/base64_upload/6aa2dc1d55d38604721b6d2743230134" alt="토리사우나" class="footer-logo-image">
+                    </div>
+                    <p>프리미엄 사우나 부스 제조 전문 기업</p>
+                    <div class="social-links">
+                        <a href="https://blog.naver.com/torisauna" target="_blank" aria-label="네이버 블로그">
+                            <i class="fas fa-blog"></i>
+                        </a>
+                        <a href="#" aria-label="페이스북"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="인스타그램"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="유튜브"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>제품</h4>
+                    <ul class="footer-links">
+                        <li><a href="#products">1인용 사우나</a></li>
+                        <li><a href="#products">1~2인용 사우나</a></li>
+                        <li><a href="#products">2~3인용 사우나</a></li>
+                        <li><a href="#products">맞춤형 사우나</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>정보</h4>
+                    <ul class="footer-links">
+                        <li><a href="#blog">블로그</a></li>
+                        <li><a href="#cases">시공사례</a></li>
+                        <li><a href="#resources">자료실</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>고객지원</h4>
+                    <ul class="footer-links">
+                        <li><a href="#contact">문의하기</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>사업자등록번호 : 280-24-02028 | 통신판매신고번호: 인천서구-1131호 | 대표 남종명</p>
+                <p>COPYRIGHT(C)토리사우나 ALL RIGHT RESERVED</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Blog Post Modal -->
+    <div class="modal" id="postModal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()" aria-label="닫기">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody">
+                <!-- Post content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# API 라우팅 설정
+RewriteEngine On
+
+# 실제 파일이 아닌 경우 index.php로 라우팅
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# PHP 설정
+php_flag display_errors Off
+php_value upload_max_filesize 10M
+php_value post_max_size 10M

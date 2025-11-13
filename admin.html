@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>토리사우나 관리자</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/board.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .admin-header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .header-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .header-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #ddd;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #2c3e50;
+            border-bottom-color: #3498db;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .panel {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .panel h2 {
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="url"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .image-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .image-input-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .image-input-group input {
+            flex: 1;
+        }
+
+        .image-input-group button {
+            padding: 0.5rem 1rem;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .add-image-btn {
+            padding: 0.5rem 1rem;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #229954;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .message {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .item-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .item-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            border-left: 4px solid #3498db;
+        }
+
+        .item-card h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .item-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .item-actions button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #2980b9;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .tabs {
+                overflow-x: auto;
+            }
+
+            .tab {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .panel {
+                padding: 1rem;
+            }
+        }
+
+        /* Rich Text Editor */
+        .rich-editor-wrapper {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .editor-btn {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .editor-btn:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+
+        .editor-btn.active {
+            background: #ff6b35;
+            color: white;
+            border-color: #ff6b35;
+        }
+
+        .editor-select {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .editor-color-input {
+            width: 40px;
+            height: 32px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .rich-editor-content {
+            min-height: 200px;
+            padding: 1rem;
+            outline: none;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .rich-editor-content:empty:before {
+            content: attr(data-placeholder);
+            color: #999;
+        }
+
+        .editor-divider {
+            width: 1px;
+            height: 24px;
+            background: #ddd;
+            margin: 0 0.25rem;
+        }
+
+        /* Color Palette */
+        .color-palette-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .color-palette-btn {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .color-palette-btn:hover {
+            background: #e9ecef;
+        }
+
+        .color-palette-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.25rem;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: none;
+            min-width: 240px;
+        }
+
+        .color-palette-dropdown.show {
+            display: block;
+        }
+
+        .color-palette-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .color-palette-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 0.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .color-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.15);
+            border-color: #333;
+        }
+
+        .color-swatch.selected {
+            border-color: #ff6b35;
+            border-width: 3px;
+        }
+
+        /* ===== Board Style (게시판 스타일) ===== */
+        .board-style {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .board-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 1.25rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .board-title-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.75rem;
+        }
+
+        .board-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .board-category {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .board-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        .lock-badge {
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: #e74c3c;
+            color: white;
+        }
+
+        .board-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .board-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .board-meta i {
+            color: #95a5a6;
+        }
+
+        .board-content {
+            padding: 1.25rem;
+        }
+
+        .board-content + .board-content {
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .content-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .content-label i {
+            font-size: 1.1rem;
+            color: #3498db;
+        }
+
+        .admin-label {
+            color: #27ae60;
+        }
+
+        .admin-label i {
+            color: #27ae60;
+        }
+
+        .answer-time {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: #95a5a6;
+            font-weight: normal;
+        }
+
+        .content-text {
+            line-height: 1.8;
+            color: #2c3e50;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .question-section {
+            background: #f8f9fa;
+        }
+
+        .answer-section {
+            background: #e8f5e9;
+        }
+
+        .no-answer {
+            background: #fff3cd;
+            color: #856404;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .board-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding: 1rem 1.25rem;
+            background: #fafafa;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn-action {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-reply {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-reply:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-lock {
+            background: #e67e22;
+            color: white;
+        }
+
+        .btn-lock:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+        }
+
+        .btn-status {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-status:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .btn-publish {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-publish:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        .btn-action.btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-action.btn-delete:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .board-header {
+                padding: 1rem;
+            }
+
+            .board-title {
+                font-size: 1rem;
+            }
+
+            .board-meta {
+                gap: 0.75rem;
+                font-size: 0.8rem;
+            }
+
+            .board-content {
+                padding: 1rem;
+            }
+
+            .board-actions {
+                padding: 0.75rem 1rem;
+            }
+
+            .btn-action {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header">
+        <h1>
+            <img src="https://page.gensparksite.com/v1/base64_upload/6aa2dc1d55d38604721b6d2743230134" alt="토리사우나" style="width: 150px; height: 40px; object-fit: contain; vertical-align: middle; margin-right: 10px;">
+            관리자
+        </h1>
+        <div class="header-links">
+            <a href="index.html" target="_blank"><i class="fas fa-home"></i> 메인 페이지</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('company')">
+                <i class="fas fa-building"></i> 회사소개 관리
+            </button>
+            <button class="tab" onclick="switchTab('notice')">
+                <i class="fas fa-bullhorn"></i> 공지사항 관리
+            </button>
+            <button class="tab" onclick="switchTab('product')">
+                <i class="fas fa-box-open"></i> 제품 관리
+            </button>
+            <button class="tab" onclick="switchTab('blog')">
+                <i class="fas fa-blog"></i> 블로그 관리
+            </button>
+            <button class="tab" onclick="switchTab('case')">
+                <i class="fas fa-building"></i> 시공사례 관리
+            </button>
+            <button class="tab" onclick="switchTab('resource')">
+                <i class="fas fa-folder-open"></i> 자료실 관리
+            </button>
+            <button class="tab" onclick="switchTab('inquiry')">
+                <i class="fas fa-envelope"></i> 문의 관리
+            </button>
+            <button class="tab" onclick="switchTab('faq')">
+                <i class="fas fa-question-circle"></i> FAQ 관리
+            </button>
+        </div>
+
+        <!-- 회사소개 관리 -->
+        <div id="company-tab" class="tab-content active">
+            <div class="info-box">
+                <strong>💡 팁:</strong> 이미지는 <a href="https://imgbb.com/" target="_blank">ImgBB</a>에 업로드하세요. 대표자 사진, 사무실/공장 사진을 등록할 수 있습니다.
+            </div>
+            <div class="panel" style="max-width: 1000px; margin: 0 auto;">
+                <h2>회사소개 편집</h2>
+                <div class="message" id="company-message"></div>
+                
+                <form id="company-form">
+                    <input type="hidden" id="company-id" value="default">
+                    
+                    <h3 style="margin: 2rem 0 1rem; color: var(--primary-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem;">
+                        <i class="fas fa-user-tie"></i> 대표자 정보
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="ceo-name">대표자 성함 *</label>
+                        <input type="text" id="ceo-name" placeholder="예: 남종명" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ceo-image-url">대표자 사진 URL</label>
+                        <input type="url" id="ceo-image-url" placeholder="https://i.ibb.co/xxx/ceo.jpg">
+                        <p class="help-text">대표자 사진을 표시하려면 이미지 URL을 입력하세요.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>대표자 인사말 *</label>
+                        <textarea id="ceo-message-textarea" style="display:none;"></textarea>
+                        <p class="help-text">대표자 인사말을 작성하세요. Rich Text 편집기를 사용할 수 있습니다.</p>
+                    </div>
+                    
+                    <h3 style="margin: 2rem 0 1rem; color: var(--primary-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem;">
+                        <i class="fas fa-map-marker-alt"></i> 오시는 길
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="office-address">본사 사무실 주소 *</label>
+                        <input type="text" id="office-address" placeholder="예: 인천광역시 부평구 장제로 45 현대더로프트 103동 905호" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="office-images-text">본사 사무실 이미지 (최대 10개, 줄바꿈으로 구분)</label>
+                        <textarea id="office-images-text" rows="4" placeholder="https://i.ibb.co/xxx/office1.jpg
+https://i.ibb.co/xxx/office2.jpg"></textarea>
+                        <p class="help-text">각 이미지 URL을 한 줄에 하나씩 입력하세요.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="factory-address">공장 주소 *</label>
+                        <input type="text" id="factory-address" placeholder="예: 인천광역시 서구 원석로 90번길 7" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="factory-images-text">공장 이미지 (최대 10개, 줄바꿈으로 구분)</label>
+                        <textarea id="factory-images-text" rows="4" placeholder="https://i.ibb.co/xxx/factory1.jpg
+https://i.ibb.co/xxx/factory2.jpg"></textarea>
+                        <p class="help-text">각 이미지 URL을 한 줄에 하나씩 입력하세요.</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">
+                            <i class="fas fa-save"></i> 저장
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 공지사항 관리 -->
+        <div id="notice-tab" class="tab-content">
+            <div class="info-box">
+                <strong>💡 팁:</strong> 이미지는 <a href="https://imgbb.com/" target="_blank">ImgBB</a>에 업로드하고, 동영상은 YouTube 임베드 링크 또는 직접 업로드한 MP4 URL을 사용하세요.
+            </div>
+            <div class="content-grid">
+                <div class="panel">
+                    <h2 id="notice-form-title">공지사항 등록</h2>
+                    <div class="message" id="notice-message"></div>
+                    
+                    <form id="notice-form">
+                        <input type="hidden" id="notice-id">
+                        
+                        <div class="form-group">
+                            <label for="notice-title">제목 *</label>
+                            <input type="text" id="notice-title" placeholder="예: 2025년 신제품 출시 안내" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>내용 *</label>
+                            <div class="rich-editor-wrapper">
+                                <div class="editor-toolbar">
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('bold')" title="굵게"><i class="fas fa-bold"></i></button>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('italic')" title="기울임"><i class="fas fa-italic"></i></button>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('underline')" title="밑줄"><i class="fas fa-underline"></i></button>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('strikeThrough')" title="취소선"><i class="fas fa-strikethrough"></i></button>
+                                    <div class="editor-divider"></div>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('insertUnorderedList')" title="글머리 기호"><i class="fas fa-list-ul"></i></button>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('insertOrderedList')" title="번호 매기기"><i class="fas fa-list-ol"></i></button>
+                                    <div class="editor-divider"></div>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('justifyLeft')" title="왼쪽 정렬"><i class="fas fa-align-left"></i></button>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('justifyCenter')" title="가운데 정렬"><i class="fas fa-align-center"></i></button>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('justifyRight')" title="오른쪽 정렬"><i class="fas fa-align-right"></i></button>
+                                    <div class="editor-divider"></div>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('formatBlock', 'h2')" title="큰 제목">H2</button>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('formatBlock', 'h3')" title="소제목">H3</button>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('formatBlock', 'p')" title="본문">P</button>
+                                    <div class="editor-divider"></div>
+                                    <div class="color-palette-wrapper">
+                                        <button type="button" class="color-palette-btn" onmousedown="saveSelection()" onclick="toggleColorPalette('text-notice-content')" title="글자 색상">
+                                            <i class="fas fa-palette"></i> 글자 색상
+                                        </button>
+                                        <div id="text-notice-content" class="color-palette-dropdown">
+                                            <div class="color-palette-label">글자 색상 선택</div>
+                                            <div class="color-palette-grid" id="text-notice-color-grid"></div>
+                                        </div>
+                                    </div>
+                                    <div class="color-palette-wrapper">
+                                        <button type="button" class="color-palette-btn" onmousedown="saveSelection()" onclick="toggleColorPalette('bg-notice-content')" title="배경 색상">
+                                            <i class="fas fa-fill-drip"></i> 배경 색상
+                                        </button>
+                                        <div id="bg-notice-content" class="color-palette-dropdown">
+                                            <div class="color-palette-label">배경 색상 선택</div>
+                                            <div class="color-palette-grid" id="bg-notice-color-grid"></div>
+                                        </div>
+                                    </div>
+                                    <div class="editor-divider"></div>
+                                    <button type="button" class="editor-btn" onmousedown="saveSelection()" onclick="formatText('removeFormat')" title="서식 지우기">
+                                        <i class="fas fa-eraser"></i> 서식 지우기
+                                    </button>
+                                </div>
+                                <div id="notice-content" class="rich-editor-content" contenteditable="true" data-placeholder="공지사항 내용을 입력하세요..." onmouseup="saveSelection()" onkeyup="saveSelection()"></div>
+                            </div>
+                            <p class="help-text">서식을 포함한 내용을 입력할 수 있습니다.</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notice-images">이미지 URL (최대 10개, 줄바꿈으로 구분)</label>
+                            <textarea id="notice-images" rows="5" placeholder="https://i.ibb.co/xxx/image1.jpg
+https://i.ibb.co/xxx/image2.jpg"></textarea>
+                            <p class="help-text">각 이미지 URL을 한 줄에 하나씩 입력하세요.</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notice-videos">동영상 URL (최대 5개, 줄바꿈으로 구분)</label>
+                            <textarea id="notice-videos" rows="3" placeholder="https://www.youtube.com/embed/xxx
+https://your-video-url.com/video.mp4"></textarea>
+                            <p class="help-text">YouTube 임베드 URL 또는 MP4 직접 링크를 입력하세요.</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" id="notice-pinned">
+                                <span>상단 고정 (중요 공지)</span>
+                            </label>
+                            <p class="help-text">체크하면 게시판 상단에 항상 표시됩니다.</p>
+                        </div>
+                        
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">등록</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetNoticeForm()">초기화</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="panel">
+                    <h2>공지사항 목록</h2>
+                    <div class="board-container">
+                        <table class="board-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 60px;">번호</th>
+                                    <th>제목</th>
+                                    <th style="width: 80px;">고정</th>
+                                    <th style="width: 80px;">조회수</th>
+                                    <th style="width: 120px;">작성일</th>
+                                    <th style="width: 150px;">관리</th>
+                                </tr>
+                            </thead>
+                            <tbody id="notice-list">
+                                <tr>
+                                    <td colspan="6" class="loading">공지사항을 불러오는 중...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 제품 관리 -->
+        <div id="product-tab" class="tab-content">
+            <div class="info-box">
+                <strong>💡 팁:</strong> 이미지는 <a href="https://imgbb.com/" target="_blank">ImgBB</a>에 업로드, 동영상은 YouTube 공유 링크를 사용하세요.
+            </div>
+            <div class="content-grid">
+                <div class="panel">
+                    <h2 id="product-form-title">제품 등록</h2>
+                    <div class="message" id="product-message"></div>
+                    
+                    <form id="product-form">
+                        <input type="hidden" id="product-id">
+                        
+                        <div class="form-group">
+                            <label for="product-name">제품명 *</label>
+                            <input type="text" id="product-name" placeholder="예: 1인용 홈사우나" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-category">카테고리 *</label>
+                            <select id="product-category" required>
+                                <option value="1인용">1인용</option>
+                                <option value="1~2인용">1~2인용</option>
+                                <option value="2~3인용">2~3인용</option>
+                                <option value="맞춤형">맞춤형</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-description">제품 설명 *</label>
+                            <textarea id="product-description" required placeholder="제품의 주요 특징과 장점을 설명하세요"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-size">크기</label>
+                            <input type="text" id="product-size" placeholder="예: 79cm x 92.5cm x 185cm">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-price">가격</label>
+                            <input type="text" id="product-price" placeholder="예: 견적 문의, 350만원~" value="견적 문의">
+                        </div>
+
+                        <div class="form-group">
+                            <label>특징 (각 줄에 하나씩)</label>
+                            <textarea id="product-features" rows="6" placeholder="예:&#10;특수합금열선 원적외선 히터&#10;편백 이중루바 사용&#10;2중 강화유리"></textarea>
+                            <div class="help-text">각 특징을 줄바꿈으로 구분하세요</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>제품 이미지 URL (최대 10장) *</label>
+                            <div class="help-text">ImgBB Direct link 사용 (https://i.ibb.co/...)</div>
+                            <div class="image-inputs" id="product-images">
+                                <div class="image-input-group">
+                                    <input type="url" placeholder="이미지 URL 1" required>
+                                </div>
+                                <div class="image-input-group">
+                                    <input type="url" placeholder="이미지 URL 2" required>
+                                </div>
+                            </div>
+                            <button type="button" class="add-image-btn" onclick="addImageInput('product-images', 10)">
+                                <i class="fas fa-plus"></i> 이미지 추가 (최대 10장)
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-video">소개 동영상 URL (선택)</label>
+                            <input type="url" id="product-video" placeholder="YouTube, Vimeo 등 동영상 링크">
+                            <div class="help-text">YouTube 공유 링크 (예: https://youtu.be/xxxxx)</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-order">표시 순서</label>
+                            <input type="number" id="product-order" value="1" min="1">
+                            <div class="help-text">숫자가 작을수록 먼저 표시됩니다</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="product-active" checked>
+                                화면에 표시
+                            </label>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                <i class="fas fa-save"></i> <span id="product-submit-text">등록</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="resetProductForm()" style="display: none;" id="product-cancel-btn">
+                                <i class="fas fa-times"></i> 취소
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h2>등록된 제품 (<span id="product-count">0</span>)</h2>
+                    <div id="product-list" class="item-list">
+                        <div class="loading">제품을 불러오는 중...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 블로그 관리 -->
+        <div id="blog-tab" class="tab-content">
+            <div class="info-box">
+                <strong>💡 네이버 블로그 스타일 작성법:</strong> 제목, 본문 내용, 이미지를 순서대로 입력하세요. 여러 단락과 이미지를 자유롭게 추가할 수 있습니다.
+            </div>
+            <div class="content-grid">
+                <div class="panel" style="max-width: 100%;">
+                    <h2 id="blog-form-title">블로그 작성</h2>
+                    <div class="message" id="blog-message"></div>
+                    
+                    <form id="blog-form">
+                        <input type="hidden" id="blog-id">
+                        
+                        <div class="form-group">
+                            <label for="blog-title">제목 *</label>
+                            <input type="text" id="blog-title" placeholder="블로그 글 제목을 입력하세요" required style="font-size: 1.2rem; font-weight: 600;">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="blog-category">카테고리 *</label>
+                                <select id="blog-category" required>
+                                    <option value="제품소개">제품소개</option>
+                                    <option value="설치가이드">설치가이드</option>
+                                    <option value="사용팁">사용팁</option>
+                                    <option value="건강정보">건강정보</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="blog-author">작성자 *</label>
+                                <input type="text" id="blog-author" value="토리사우나" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="blog-excerpt">요약 (목록에 표시될 짧은 설명) *</label>
+                            <input type="text" id="blog-excerpt" placeholder="예: 토리사우나 1인용 제품 소개" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>본문 내용 작성 *</label>
+                            <div class="help-text" style="margin-bottom: 1rem;">
+                                💡 <strong>네이버 블로그 스타일 작성법:</strong><br>
+                                • 단락마다 엔터로 구분하세요<br>
+                                • 이미지는 아래에서 최대 10장까지 추가하고, 본문에 [이미지1], [이미지2]...[이미지10] 형태로 위치를 표시하세요<br>
+                                • 예: "안녕하세요. [이미지1] 오늘은 토리사우나를 소개합니다. [이미지2]"
+                            </div>
+                            <textarea id="blog-content" rows="15" placeholder="블로그 본문 내용을 입력하세요.&#10;&#10;단락 구분을 위해 엔터를 두 번 입력하세요.&#10;&#10;이미지를 삽입하고 싶은 위치에 [이미지1], [이미지2] 등을 입력하세요." required style="font-size: 1rem; line-height: 1.8;"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>이미지 추가 (최대 10장) *</label>
+                            <div class="help-text">
+                                <a href="https://imgbb.com/" target="_blank" style="color: #ff6b35; font-weight: 600;">ImgBB</a>에 이미지 업로드 → Direct link 복사 → 붙여넣기
+                            </div>
+                            <div class="image-inputs" id="blog-images">
+                                <div class="image-input-group">
+                                    <input type="url" placeholder="이미지 URL 1 (본문에 [이미지1]로 삽입)" required>
+                                </div>
+                                <div class="image-input-group">
+                                    <input type="url" placeholder="이미지 URL 2 (본문에 [이미지2]로 삽입)" required>
+                                </div>
+                            </div>
+                            <button type="button" class="add-image-btn" onclick="addImageInput('blog-images', 10)">
+                                <i class="fas fa-plus"></i> 이미지 추가 (최대 10장)
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="blog-tags">태그 (쉼표로 구분)</label>
+                            <input type="text" id="blog-tags" placeholder="예: 사우나, 건강, 홈사우나">
+                        </div>
+
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                <i class="fas fa-save"></i> <span id="blog-submit-text">등록</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="resetBlogForm()" style="display: none;" id="blog-cancel-btn">
+                                <i class="fas fa-times"></i> 취소
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h2>등록된 블로그 (<span id="blog-count">0</span>)</h2>
+                    <div id="blog-list" class="item-list">
+                        <div class="loading">블로그를 불러오는 중...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 시공사례 관리 -->
+        <div id="case-tab" class="tab-content">
+            <div class="info-box">
+                <strong>💡 팁:</strong> 이미지는 <a href="https://imgbb.com/" target="_blank">ImgBB</a>에 업로드 후 Direct link를 사용하세요.
+            </div>
+            <div class="content-grid">
+                <div class="panel">
+                    <h2 id="case-form-title">시공사례 작성</h2>
+                    <div class="message" id="case-message"></div>
+                    
+                    <form id="case-form">
+                        <input type="hidden" id="case-id">
+                        
+                        <div class="form-group">
+                            <label for="case-title">제목 *</label>
+                            <input type="text" id="case-title" placeholder="예: 서울 강남구 아파트 베란다 설치" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="case-location">시공 위치 *</label>
+                            <input type="text" id="case-location" placeholder="예: 서울 강남구 대치동" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="case-product-type">제품 유형 *</label>
+                            <select id="case-product-type" required>
+                                <option value="1인용">1인용</option>
+                                <option value="1~2인용">1~2인용</option>
+                                <option value="2~3인용">2~3인용</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="case-description">설명 *</label>
+                            <textarea id="case-description" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>이미지 URL (최대 10장) *</label>
+                            <div class="help-text">ImgBB Direct link 사용 (https://i.ibb.co/...)</div>
+                            <div class="image-inputs" id="case-images">
+                                <div class="image-input-group">
+                                    <input type="url" placeholder="이미지 URL 1" required>
+                                </div>
+                                <div class="image-input-group">
+                                    <input type="url" placeholder="이미지 URL 2" required>
+                                </div>
+                            </div>
+                            <button type="button" class="add-image-btn" onclick="addImageInput('case-images', 10)">
+                                <i class="fas fa-plus"></i> 이미지 추가 (최대 10장)
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="case-install-date">시공 날짜 *</label>
+                            <input type="text" id="case-install-date" placeholder="예: 2024.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="case-install-duration">시공 기간 *</label>
+                            <input type="text" id="case-install-duration" placeholder="예: 10일" required>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                <i class="fas fa-save"></i> <span id="case-submit-text">등록</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="resetCaseForm()" style="display: none;" id="case-cancel-btn">
+                                <i class="fas fa-times"></i> 취소
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h2>등록된 시공사례 (<span id="case-count">0</span>)</h2>
+                    <div id="case-list" class="item-list">
+                        <div class="loading">시공사례를 불러오는 중...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 자료실 관리 -->
+        <div id="resource-tab" class="tab-content">
+            <div class="info-box">
+                <strong>💡 자료실 사용 방법:</strong>
+                <ol style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                    <li>Google Drive, Dropbox 등에 파일 업로드</li>
+                    <li>"공유" → "링크 복사" (다운로드 가능하도록 권한 설정)</li>
+                    <li>아래 폼에 파일 정보와 다운로드 링크 입력</li>
+                </ol>
+            </div>
+            <div class="content-grid">
+                <div class="panel">
+                    <h2 id="resource-form-title">자료 등록</h2>
+                    <form id="resource-form">
+                        <div class="form-group">
+                            <label for="resource-title">자료 제목 *</label>
+                            <input type="text" id="resource-title" placeholder="예: 2024 제품 카탈로그" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="resource-description">설명</label>
+                            <textarea id="resource-description" rows="3" placeholder="자료에 대한 간단한 설명 (선택)"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="resource-category">카테고리 *</label>
+                                <select id="resource-category" required>
+                                    <option value="제품 카탈로그">제품 카탈로그</option>
+                                    <option value="설치 가이드">설치 가이드</option>
+                                    <option value="사용 설명서">사용 설명서</option>
+                                    <option value="인증서">인증서</option>
+                                    <option value="홍보 자료">홍보 자료</option>
+                                    <option value="기타">기타</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="resource-file-type">파일 타입 *</label>
+                                <select id="resource-file-type" required>
+                                    <option value="PDF">PDF</option>
+                                    <option value="Word">Word (DOC/DOCX)</option>
+                                    <option value="Excel">Excel (XLS/XLSX)</option>
+                                    <option value="PPT">PowerPoint (PPT/PPTX)</option>
+                                    <option value="HWP">한글 (HWP)</option>
+                                    <option value="Image">이미지 (JPG/PNG)</option>
+                                    <option value="Video">동영상 (MP4/AVI)</option>
+                                    <option value="ZIP">압축파일 (ZIP/RAR)</option>
+                                    <option value="기타">기타</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="resource-file-url">파일 다운로드 링크 *</label>
+                            <input type="url" id="resource-file-url" placeholder="https://drive.google.com/..." required>
+                            <small style="color: #666; display: block; margin-top: 0.25rem;">
+                                Google Drive, Dropbox, OneDrive 등의 공유 링크
+                            </small>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="resource-file-size">파일 크기</label>
+                                <input type="text" id="resource-file-size" placeholder="예: 2.5MB">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="resource-thumbnail">썸네일 이미지 URL (선택)</label>
+                                <input type="url" id="resource-thumbnail" placeholder="https://...">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="resource-active" checked>
+                                활성화 (체크 해제 시 목록에서 숨김)
+                            </label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> 등록
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="resetResourceForm()">
+                                <i class="fas fa-redo"></i> 초기화
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="panel">
+                    <h2>등록된 자료 목록</h2>
+                    <div id="resource-list" class="item-list">
+                        <div class="loading">자료를 불러오는 중...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 문의 관리 -->
+        <div id="inquiry-tab" class="tab-content">
+            <div class="info-box">
+                <strong>💬 문의 게시판:</strong> 고객 문의와 답변을 게시판 형태로 관리합니다.
+            </div>
+            
+            <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button class="btn btn-sm" onclick="filterInquiries('all')" id="filter-all" style="background: #3498db; color: white;">
+                    전체
+                </button>
+                <button class="btn btn-sm" onclick="filterInquiries('미확인')" id="filter-미확인" style="background: #e74c3c; color: white;">
+                    미확인
+                </button>
+                <button class="btn btn-sm" onclick="filterInquiries('확인완료')" id="filter-확인완료" style="background: #f39c12; color: white;">
+                    확인완료
+                </button>
+                <button class="btn btn-sm" onclick="filterInquiries('답변완료')" id="filter-답변완료" style="background: #27ae60; color: white;">
+                    답변완료
+                </button>
+            </div>
+            
+            <div class="board-container">
+                <table class="board-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">번호</th>
+                            <th style="width: 100px;">카테고리</th>
+                            <th>문의 내용</th>
+                            <th style="width: 100px;">문의자</th>
+                            <th style="width: 100px;">상태</th>
+                            <th style="width: 80px;">잠금</th>
+                            <th style="width: 120px;">등록일</th>
+                            <th style="width: 150px;">관리</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inquiry-list">
+                        <tr>
+                            <td colspan="8" class="loading">문의를 불러오는 중...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Q&A 게시판 관리 -->
+        <div id="faq-tab" class="tab-content">
+            <div class="info-box">
+                <strong>💬 Q&A 게시판:</strong> 고객 질문과 답변을 게시판 형태로 관리합니다.
+            </div>
+            
+            <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button class="btn btn-sm" onclick="filterFaqByStatus('all')" id="faq-filter-all" style="background: #3498db; color: white;">
+                    전체
+                </button>
+                <button class="btn btn-sm" onclick="filterFaqByStatus('미답변')" id="faq-filter-미답변" style="background: #e74c3c; color: white;">
+                    미답변
+                </button>
+                <button class="btn btn-sm" onclick="filterFaqByStatus('답변완료')" id="faq-filter-답변완료" style="background: #27ae60; color: white;">
+                    답변완료
+                </button>
+            </div>
+            
+            <div class="board-container">
+                <table class="board-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">번호</th>
+                            <th style="width: 100px;">카테고리</th>
+                            <th>질문 제목</th>
+                            <th style="width: 100px;">질문자</th>
+                            <th style="width: 100px;">상태</th>
+                            <th style="width: 80px;">잠금</th>
+                            <th style="width: 120px;">등록일</th>
+                            <th style="width: 150px;">관리</th>
+                        </tr>
+                    </thead>
+                    <tbody id="faq-list">
+                        <tr>
+                            <td colspan="8" class="loading">질문을 불러오는 중...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
